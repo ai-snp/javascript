@@ -5,7 +5,13 @@ let greet = '私のニックネームは' + nickname + 'です。年齢は' + ag
 console.log(greet)
 
 //Q2
-let language = ['JavaScript','JavaScript', 'PHP', 'Ruby', 'Python', 'Go'];
+let language = [
+  'JavaScript',
+  'PHP',
+  'Ruby',
+  'Python',
+  'Go'
+];
 console.log(`私の好きな言語は${language[0]}です。次は${language[1]}を勉強してみたいです。`)
 
 
@@ -61,22 +67,14 @@ let sayWorld = function() {
 sayWorld();
 
 //Q7
-let userbirthday = {
-  ...user,
-  birthday: '2000-09-27'
+user.birthday = '2000-09-27';
+console.log(user.birthday);
+
+
+user.sayHello = function() {
+  console.log('Hello！');
 };
-
-console.log(userbirthday);
-
-
-let hellouser = {
-  ...user,
-  sayHello: function() {
-    console.log('Hello！');
-  }
-};
-
-hellouser.sayHello();
+user.sayHello();
 
 
 //Q8
@@ -105,14 +103,14 @@ calc.divide = function(x, y) {
 calc.divide(25, 5);
 
 //Q9
-function remainder(x, y) {
+function remainder(x, y) {// 仮引数
   return x % y;
 }
 
-let x = 5;
-let y = 3;
+let a = 5;
+let b = 3;
 
-console.log(x + ' を ' + y + ' で割った余りは ' + remainder(x, y) + ' です。');
+console.log(a + ' を ' + b + ' で割った余りは ' + remainder(a, b) + ' です。');// 実引数
 
 
 
@@ -132,13 +130,19 @@ setTimeout(function() {
 }, 3000);
 
 //Q2-2
-function printName(firstName, formatter) {
-  console.log(formatter(firstName));
+function printName(firstName, func) {
+  console.log(func(firstName));
 }
 
-const addIntro = (name) => '私の名前は' + name + 'です。';
+// const addIntro = (name) => '私の名前は' + name + 'です。';
 
-printName('愛', addIntro);
+function addIntro (name) {
+  return '私の名前は' + name + 'です。';
+};
+
+printName('愛', addIntro); // コールバック関数
+
+// printName('愛', addIntro()); // かえりち（string）
 
 //Q3
 let num = 6;
